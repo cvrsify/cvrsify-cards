@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cvrsify Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: #0a0014;
+    font-family: "Inter", sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 60px 0;
+}
+
+/* ========================= */
+/* CONTAINER */
+/* ========================= */
+.cvr-feature-section {
+    display: flex;
+    gap: 26px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ========================= */
+/* CARD BASE */
+/* ========================= */
+.cvr-feature-card {
+  position: relative;
+  width: 340px;
+  height: 190px;
+  border-radius: 24px;
+  padding: 0;
+  text-decoration: none;
+  background: radial-gradient(circle at 10% 0%, #1a1035 0%, #050616 55%, #110b26 100%);
+  box-shadow:
+    0 0 0 1px rgba(112, 99, 255, 0.2),
+    0 0 40px rgba(81, 0, 255, 0.55),
+    0 0 120px rgba(0, 214, 255, 0.45);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 800px;
+  border: 1px solid rgba(255,255,255,0.05);
+  cursor: pointer;
+}
+
+/* ========================= */
+/* INNER CONTENT */
+/* ========================= */
+.cvr-card-inner {
+  position: absolute;
+  inset: 0;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  color: #ffffff;
+  animation: cvrFloat 4.2s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* ========================= */
+/* ICONS */
+/* ========================= */
+.cvr-icon-wrap {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  transform: translateZ(35px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cvr-icon {
+  width: 105px;
+  filter: drop-shadow(0 0 14px rgba(0,0,0,0.6))
+          drop-shadow(0 0 16px rgba(142,117,255,0.75));
+}
+
+/* ========================= */
+/* TEXT */
+/* ========================= */
+.cvr-text-wrap {
+  transform: translateZ(40px);
+  margin-left: -40px;
+  max-width: 200px;
+}
+
+.cvr-label {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.cvr-sub {
+  font-size: 14px;
+  opacity: 0.9;
+  color: #c7d2ff;
+}
+
+/* ========================= */
+/* ORB EFFECTS */
+/* ========================= */
+.cvr-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(16px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 130px; height: 130px;
+  background: radial-gradient(circle,#7b5bff,transparent);
+  top: -25px; left: -40px;
+  animation: orbDrift1 9s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 90px; height: 90px;
+  background: radial-gradient(circle,#00d9ff,transparent);
+  bottom: -25px; right: -10px;
+  animation: orbDrift2 10s ease-in-out infinite;
+}
+
+/* ========================= */
+/* SHINE EFFECT */
+/* ========================= */
+.cvr-feature-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.22) 40%, rgba(255,255,255,0) 70%);
+  transform: translateX(-160%) rotate(8deg);
+  animation: shineSweep 7s ease-in-out infinite;
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+@keyframes cvrFloat {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes orbDrift1 {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(12px,10px); }
+}
+
+@keyframes orbDrift2 {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(-14px,-8px); }
+}
+
+@keyframes shineSweep {
+  0% { transform: translateX(-160%) rotate(8deg); opacity: 0; }
+  30% { opacity: 1; }
+  60% { transform: translateX(40%) rotate(8deg); opacity: 0; }
+}
+
+/* ========================= */
+/* 3D TILT */
+/* ========================= */
+.cvr-feature-card:hover .cvr-card-inner {
+  animation-duration: 2.6s;
+}
+
+.cvr-feature-card:active {
+  transform: scale(0.98);
+}
+</style>
+</head>
+
+<body>
+
+<div class="cvr-feature-section">
+
+    <!-- LEADERBOARDS -->
+    <a href="https://www.cvrsify.com/leaderboards" class="cvr-feature-card">
+        <div class="cvr-card-inner">
+            <div class="cvr-orb orb-1"></div>
+            <div class="cvr-orb orb-2"></div>
+            <div class="cvr-icon-wrap">
+                <img class="cvr-icon" src="https://raw.githubusercontent.com/cvrsify/social-images/main/images/icons/podium.png">
+            </div>
+            <div class="cvr-text-wrap">
+                <div class="cvr-label">LEADERBOARDS</div>
+                <div class="cvr-sub">View top monthly grinders</div>
+            </div>
+        </div>
+    </a>
+
+    <!-- MILESTONES -->
+    <a href="https://www.cvrsify.com/milestones" class="cvr-feature-card">
+        <div class="cvr-card-inner">
+            <div class="cvr-orb orb-1"></div>
+            <div class="cvr-orb orb-2"></div>
+            <div class="cvr-icon-wrap">
+                <img class="cvr-icon" src="https://raw.githubusercontent.com/cvrsify/social-images/main/images/icons/milestones.png">
+            </div>
+            <div class="cvr-text-wrap">
+                <div class="cvr-label">MILESTONES</div>
+                <div class="cvr-sub">Unlock rewards as you wager</div>
+            </div>
+        </div>
+    </a>
+
+    <!-- GIVEAWAYS -->
+    <a href="https://www.cvrsify.com/giveaways" class="cvr-feature-card">
+        <div class="cvr-card-inner">
+            <div class="cvr-orb orb-1"></div>
+            <div class="cvr-orb orb-2"></div>
+            <div class="cvr-icon-wrap">
+                <img class="cvr-icon" src="https://raw.githubusercontent.com/cvrsify/social-images/main/images/icons/gift.png">
+            </div>
+            <div class="cvr-text-wrap">
+                <div class="cvr-label">GIVEAWAYS</div>
+                <div class="cvr-sub">Join in on our Giveaways</div>
+            </div>
+        </div>
+    </a>
+
+</div>
+
+<script>
+// 3D Tilt Effect
+document.querySelectorAll('.cvr-feature-card').forEach(card => {
+    const inner = card.querySelector('.cvr-card-inner');
+    card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const mx = r.width / 2;
+        const my = r.height / 2;
+        const ry = ((x - mx) / mx) * 10;
+        const rx = ((my - y) / my) * 8;
+
+        inner.style.transform = `translateY(0px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        inner.style.transform = "translateY(0px) rotateX(0deg) rotateY(0deg)";
+    });
+});
+</script>
+
+</body>
+</html>
